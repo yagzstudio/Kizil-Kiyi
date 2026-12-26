@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kızıl Kıyı — Mercan Körfezi</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff743a"/><stop offset="1" stop-color="#ff3024"/></linearGradient>
+<symbol id="brand" viewBox="0 0 359 169">
+<g transform="translate(35 2) skewX(-12)">
+<g fill="#fff5e4">
+<path id="k" d="M0 0H25V30L50 0H80L45 39L78 79H46L25 49V79H0Z"/>
+<path d="M84 0H110V79H84ZM117 0H194V18L153 59H193V79H116V61L157 20H117ZM201 0H227V79H201ZM235 0H261V58H314V79H235Z"/>
+</g>
+<g transform="translate(0 85)" fill="url(#red)">
+<use href="#k"/><path d="M84 0H110V79H84ZM114 0H143L157 28L172 0H201L170 50V79H144V50ZM205 0H231V79H205ZM239 3H314V18H239ZM239 23H303V37H239ZM239 42H291V56H239ZM239 61H280V75H239Z"/>
+</g></g>
+</symbol>
+<symbol id="sun" viewBox="0 0 40 36"><path fill="currentColor" stroke="none" d="M2 17a18 17 0 0136 0ZM2 19h36v4H2zm3 6h30v3H5zm5 5h20v2H10z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="keys" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.5m3.5 0h.5m4 0h.5m4 0h.5M5 12h.5m3.5 0h.5m4 0h.5m4 0h.5M8 15h8"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M2 6H8m4 0h10M2 12h12m4 0h4M2 18h4m4 0h12"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3H9m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2ZM16 9l6 6m0-6l-6 6"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+<symbol id="fist" viewBox="0 0 50 50"><path fill="currentColor" stroke="none" d="M5 23V9Q8 5 13 8V21H15V6Q19 3 23 6V21H25V6Q29 4 33 7V21H35V10Q40 8 43 12V30L36 40V45H13V41L6 28L8 24H25Q27 31 16 31L15 33Q30 34 27 23Z"/></symbol>
+<symbol id="gun" viewBox="0 0 54 50"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 11H9V8H12V11H46V8H49V11H52V21H35L30 30H20L17 42H4L10 24L2 22ZM21 22L20 27H28L31 22H25L26 26L23 24V22Z"/></symbol>
+<symbol id="rifle" viewBox="0 0 78 50"><path fill="currentColor" stroke="none" d="M1 18H20L24 15H36V11H25V6H48V11H40V15H61V18H76V22H59V25H46L52 38L42 41L36 26H29L25 39H17L21 25L1 32Z"/></symbol>
+<symbol id="scatter" viewBox="0 0 78 50"><path fill="currentColor" stroke="none" d="M2 22H15L23 15H75V20H60V25H35L30 30H23L20 26L2 35Z"/></symbol>
+</defs>
+</svg>
+<canvas id="view"></canvas>
+<div id="home">
+ <div id="poster"></div><canvas id="embers"></canvas>
+ <header>
+  <div class="place"><svg><use href="#sun"/></svg> MERCAN KÖRFEZİ <i></i> 1994</div>
+  <div class="icons"><button id="soundBtn" aria-label="Ses" title="Sesi aç / kapat"><svg><use href="#sound"/></svg></button>
+  <button id="fullBtn" aria-label="Tam ekran" title="Tam ekran"><svg><use href="#full"/></svg></button></div>
+ </header>
+ <main>
+  <svg id="logo" role="img" aria-label="Kızıl Kıyı"><use href="#brand"/></svg>
+  <nav>
+   <button class="primary" id="start"><svg><use href="#play"/></svg><span id="startLabel">OYUNA BAŞLA</span><kbd>ENTER ↵</kbd></button>
+   <button id="controls"><svg><use href="#keys"/></svg>Kontroller</button>
+   <button id="settings"><svg><use href="#sliders"/></svg>Ayarlar</button>
+  </nav>
+ </main>
+ <footer><button id="radio"><span class="bars"><b></b><b></b><b></b><b></b><b></b></span><span>KIYI FM <em>98.4</em></span></button><span>V 1.0</span></footer>
+</div>
+<div id="hud" hidden>
+ <div id="job"><div class="eyebrow" id="jobTitle"></div><strong id="objective"></strong><small id="subjob"></small></div>
+ <div id="stats"><div id="money"></div><div id="wanted"></div><div id="weapon"></div></div>
+ <div id="navbox"><div id="loc"></div><canvas id="radar" width="420" height="320"></canvas><div id="meters"><i id="health"></i><i id="stamina"></i></div><small><kbd>M</kbd> Harita &nbsp; <kbd>P</kbd> Menü</small></div>
+ <div id="speed"></div><div id="tip"></div><div id="reticle"></div><div id="toast"></div><div id="marker"></div>
+ <div id="damage"></div>
+</div>
+<div id="cinema" hidden><div><span>1994 &nbsp; / &nbsp; MERCAN KÖRFEZİ</span><strong>Gün batımı</strong></div><small>ENTER &nbsp; Geç</small></div>
+<div id="overlay" hidden><section id="panel"></section></div>
+<div id="wheel" hidden><div id="circle"></div></div>
+<div id="fade"></div>
+<script src="assets/three.min.js"></script>
+<script src="assets/hero.js"></script>
+<script src="src/graphics.js"></script>
+<script src="src/city.js"></script>
+<script src="src/portrait.js"></script>
+<script src="src/models.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/game.js"></script>
+<script src="src/ui.js"></script>
+</body></html>

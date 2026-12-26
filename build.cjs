@@ -1,0 +1,26 @@
+// The development version is index.html. Build an offline, portable release from it.
+const fs=require('node:fs')
+const path=require('node:path')
+const read=p=>fs.readFileSync(path.join(__dirname,p),'utf8')
+// Package the installed Three.js loader for classic scripts and file:// play.
+const example=p=>fs.readFileSync(require.resolve('three/examples/jsm/'+p+'.js'),'utf8')
+const utils=example('utils/BufferGeometryUtils')
+const triangles=utils.slice(utils.indexOf('function toTrianglesDrawMode'),utils.indexOf('function computeMorphedAttributes'))
+const loader=example('loaders/GLTFLoader')
+ .replace(/import\s*({[^}]+}) from 'three';/,'const $1=THREE;')
+ .replace(/import .*BufferGeometryUtils.js';/,()=> 'const {TrianglesDrawMode}=THREE;\n'+triangles)
+ .replace('export { GLTFLoader };','window.GLTFLoader=GLTFLoader;')
+const model=path.join(__dirname,'src/1.glb')
+const data=fs.existsSync(model)?fs.readFileSync(model).toString('base64'):''
+const bundle='(()=>{\n'+loader+'\n})();\nwindow.heroData="'+data+'";'
+new Function(bundle)
+fs.writeFileSync(path.join(__dirname,'assets/hero.js'),bundle)
+const cover=fs.readFileSync(path.join(__dirname,'assets/cover.png')).toString('base64')
+const css=read('src/style.css').replace('../assets/cover.png','data:image/png;base64,'+cover)
+const output=read('index.html')
+ .replace('<link rel="stylesheet" href="src/style.css">',()=>'<style>'+css+'</style>')
+ .replace(/<script src="([^"]+)"><\/script>/g,(_,src)=>'<script>\n'+read(src).replace(/<\/script/gi,'<\\/script')+'\n</script>')
+ .replace('</body>',()=>'<\x21--\nThree.js\n'+read('assets/three-LICENSE.txt')+'\n-->\n</body>')
+if(/<script src=|<link rel="stylesheet"/.test(output))throw Error('External file reference')
+fs.writeFileSync(path.join(__dirname,'Kızıl Kıyı.html'),output)
+console.log('Kızıl Kıyı.html',Buffer.byteLength(output),'bytes')

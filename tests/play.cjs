@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict')
+module.exports=async(p,shot)=>{
+ p.setDefaultTimeout(24000)
+ const wait=ms=>p.waitForTimeout(ms),key=k=>p.keyboard.press(k),ev=expr=>p.evaluate(expr)
+ await p.click('#controls');await wait(350);await shot('help');await key('Escape')
+ await p.click('#start');await p.waitForFunction(()=>ready)
+ await wait(600);await shot('intro');await key('Enter');await wait(750)
+ console.log(await ev('[mode, time, stage, nearby?.type,renderer.info.render,locked]'))
+ await shot('play')
+ await p.keyboard.down('Tab');await key('2');await wait(350);await shot('wheel')
+ await p.keyboard.up('Tab');await wait(700);assert.equal(await ev('weapon'),1)
+ await key('f');await wait(700);console.log(await ev('[mode,stage,ride?.type,renderer.info.render]'));await shot('drive')
+ await p.keyboard.down('w');await wait(1500);await p.keyboard.up('w')
+ console.log(await ev('[time,ride?.speed,ride?.p.z]'))
+ await key('m');await wait(500);await shot('map');await p.getByText('Mercan Havaalanı',{exact:false}).first().click({timeout:3500}).catch(()=>{})
+ console.log(await ev('[mode,panel,pos().x,pos().z]'))
+}
